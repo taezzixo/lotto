@@ -15,6 +15,7 @@
   2. Cron은 돌았지만 GitHub 호출 실패(`GH_TOKEN` 권한·저장소 선택 오류 → 로그에 `수집 시작 실패 HTTP 401/403/404`)
   3. Cron은 돌았지만 건너뜀 판단(로그에 `건너뜀:` — 데이터상 나올 수 없는 경우라 가능성 낮음)
 - 사람 확인 요청: Cloudflare → Workers 및 Pages → `lotto` → ① 배포(Deployments)·빌드 기록의 최근 성공 여부 ② 설정 → 트리거(Triggers)에 Cron 2개 ③ 로그(Observability)에서 21:00 이후 `[*/10 12-14 * * SAT]` 줄
+- 추가 확인(11/30 08:50 KST): 제1252회는 GitHub 예약 실행(run 18, 일 04:31 KST, 약 8시간 지연)으로 반영(main `e14b321`, COMPLETE/dhlottery). `workflow_dispatch` 실행은 토요일 밤·일요일 09:07 모두 0건 → Cloudflare Cron 쪽 문제로 확정, 사람 확인 대기
 
 ## 2026-11-24 변경 — v1.0 (실험실 픽에 조합 모양 규칙, 사용자 결정 → main 반영)
 
