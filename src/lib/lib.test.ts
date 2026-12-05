@@ -292,3 +292,27 @@ test('실험실 픽: 조합 모양 조건 6가지', () => {
   assert.ok(shapeOk(full.next.picks));
   assert.ok(full.weeks.every((w) => shapeOk(w.picks)), '매주 고른 조합이 모두 모양 조건 충족');
 });
+
+test('로또 명당: 순위·지역·회차별 배출점·링크', async () => {
+  const { rankShops, regions, shopsOfRound, shopLinks, distanceKm } = await import('./shops.ts');
+  const doc = JSON.parse(readFileSync(new URL('../../public/data/stores.json', import.meta.url), 'utf8'));
+  const all = rankShops(doc.shops);
+  assert.ok(all.length > 4000);
+  assert.ok(all.every((r) => !r.shop.online));
+  assert.equal(all[0].rank, 1);
+  assert.ok(all[0].total >= all[1].total);
+  // 공동 순위: 같은 횟수면 같은 순위
+  for (let i = 1; i < 200; i++) if (all[i].total === all[i - 1].total) assert.equal(all[i].rank, all[i - 1].rank);
+  const seoul = rankShops(doc.shops, { region: '서울' });
+  assert.ok(seoul.every((r) => r.shop.region === '서울'));
+  const recent = rankShops(doc.shops, { fromRound: doc.toRound - 51 });
+  assert.ok(recent.every((r) => r.last >= doc.toRound - 51));
+  assert.equal(regions(doc.shops)[0].name, '경기');
+  // 회차별 배출점 수 = 1등 당첨자 수 (온라인 포함)
+  const r1252 = shopsOfRound(doc.shops, 1252).reduce((a, x) => a + x.methods.length, 0);
+  assert.equal(r1252, byNo.get(1252)!.first.winners);
+  const l = shopLinks({ id: 'x', name: '스파', addr: '서울 노원구 상계동 666', gugun: '노원구', lat: 37.66, lng: 127.05, wins: [] });
+  assert.ok(l.naver.startsWith('https://map.naver.com/p/search/'));
+  assert.ok(l.route!.includes('37.66,127.05'));
+  assert.ok(Math.abs(distanceKm(37.5665, 126.978, 35.1796, 129.0756) - 325) < 10); // 서울시청–부산시청
+});

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { AppData } from '../App.tsx';
+import type { Actions, AppData, Tab } from '../App.tsx';
 import { bandShare, firstPrizeSummary, frequency, gaps, inPeriod, popularityByBirthdayCount, rankTable, ranked, yearlyFirstPrize, type Period } from '../lib/stats.ts';
 import { dateKo, pct, won, wonShort } from '../lib/format.ts';
 import { Ball } from './Ball.tsx';
@@ -12,7 +12,21 @@ const PERIODS: { id: Period; label: string }[] = [
   { id: 15, label: '최근 15회' },
 ];
 
-export function Stats({ data }: { data: AppData }) {
+/** 통계 탭 안의 두 화면: 번호 통계 / 1등 명당 */
+export function StatsNav({ cur, go }: { cur: 'stats' | 'shops'; go: (t: Tab) => void }) {
+  return (
+    <div className="seg view-switch" role="group" aria-label="통계 화면">
+      <button type="button" aria-pressed={cur === 'stats'} onClick={() => go('stats')}>
+        번호 통계
+      </button>
+      <button type="button" aria-pressed={cur === 'shops'} onClick={() => go('shops')}>
+        1등 명당
+      </button>
+    </div>
+  );
+}
+
+export function Stats({ data, actions }: { data: AppData; actions: Actions }) {
   const [period, setPeriod] = useState<Period>('all');
   const [withBonus, setWithBonus] = useState(false);
   const [sel, setSel] = useState<number>(data.latest.nums[0]);
@@ -30,6 +44,7 @@ export function Stats({ data }: { data: AppData }) {
 
   return (
     <div className="view">
+      <StatsNav cur="stats" go={actions.go} />
       <header className="view-head">
         <h2>번호 통계</h2>
         <p>

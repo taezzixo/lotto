@@ -133,6 +133,18 @@ export function Home({ data, tickets, actions }: { data: AppData; tickets: Ticke
 
       <InstallCard ticketCount={tickets.filter((t) => t.source !== 'analysis').length} />
 
+      <section className="sheet" aria-labelledby="shops-title">
+        <div className="sheet-head">
+          <h2 id="shops-title">1등 명당</h2>
+        </div>
+        <p>1등이 나온 판매점을 지도와 순위로 볼 수 있어요. 내 주변 명당도 찾아 드려요.</p>
+        <div style={{ marginTop: 12 }}>
+          <button type="button" className="btn ghost" onClick={() => actions.go('shops')}>
+            명당 지도 보기
+          </button>
+        </div>
+      </section>
+
       <section className="sheet" aria-labelledby="recent-title">
         <div className="sheet-head">
           <h2 id="recent-title">최근 회차</h2>

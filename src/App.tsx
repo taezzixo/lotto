@@ -4,14 +4,15 @@ import { addTicket, loadTickets, removeTicket, requestPersist, saveTickets } fro
 import { IconChart, IconHome, IconMoon, IconScan, IconSun, IconTarget, IconTicket, Logo } from './components/Icons.tsx';
 import { Home } from './components/Home.tsx';
 import { Stats } from './components/Stats.tsx';
+import { Shops } from './components/Shops.tsx';
 import { Scan } from './components/Scan.tsx';
 import { Analysis } from './components/Analysis.tsx';
 import { Records } from './components/Records.tsx';
 import { ResultSheet, RoundResults } from './components/ResultSheet.tsx';
 import { fetchFallback, missingRound } from './lib/fallback.ts';
 
-export type Tab = 'home' | 'stats' | 'scan' | 'analysis' | 'records';
-const TABS: Tab[] = ['home', 'stats', 'scan', 'analysis', 'records'];
+export type Tab = 'home' | 'stats' | 'shops' | 'scan' | 'analysis' | 'records';
+const TABS: Tab[] = ['home', 'stats', 'shops', 'scan', 'analysis', 'records'];
 const SEEN_KEY = 'lotto-lab:seen-round';
 const THEME_KEY = 'lotto-lab:theme';
 
@@ -208,7 +209,8 @@ export function App() {
         )}
         {!data && !error && <p className="muted" style={{ padding: '40px 4px' }}>당첨번호를 불러오는 중이에요…</p>}
         {data && tab === 'home' && <Home data={data} tickets={tickets} actions={actions} />}
-        {data && tab === 'stats' && <Stats data={data} />}
+        {data && tab === 'stats' && <Stats data={data} actions={actions} />}
+        {data && tab === 'shops' && <Shops data={data} actions={actions} />}
         {data && tab === 'scan' && <Scan data={data} actions={actions} />}
         {data && tab === 'analysis' && <Analysis data={data} actions={actions} />}
         {data && tab === 'records' && <Records data={data} tickets={tickets} actions={actions} />}
@@ -232,7 +234,7 @@ export function App() {
 
       <nav className="tabbar" aria-label="주요 화면">
         <TabButton tab="home" cur={tab} go={go} icon={<IconHome />} label="홈" />
-        <TabButton tab="stats" cur={tab} go={go} icon={<IconChart />} label="통계" />
+        <TabButton tab="stats" cur={tab === 'shops' ? 'stats' : tab} go={go} icon={<IconChart />} label="통계" />
         <button type="button" className="tab tab-scan" aria-current={tab === 'scan' ? 'page' : undefined} onClick={() => go('scan')}>
           <span className="lens">
             <IconScan />

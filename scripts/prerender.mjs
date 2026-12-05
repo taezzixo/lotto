@@ -139,9 +139,41 @@ ${rows}
   }),
 );
 
+// 1등 명당 순위 (검색엔진용) — /m/
+const stores = JSON.parse(readFileSync(join(ROOT, 'public/data/stores.json'), 'utf8'));
+const shopRows = stores.shops
+  .filter((s) => !s.online)
+  .map((s) => ({ s, n: s.wins.length, auto: s.wins.filter((w) => w[1] === 'a').length, last: Math.max(...s.wins.map((w) => w[0])) }))
+  .sort((a, b) => b.n - a.n || b.last - a.last);
+const byRegion = new Map();
+for (const r of shopRows) if (!byRegion.has(r.s.region)) byRegion.set(r.s.region, r);
+const naver = (s) => `https://map.naver.com/p/search/${encodeURIComponent(`${s.name} ${s.addr}`)}`;
+let rk = 0;
+const top = shopRows.slice(0, 100).map((r, i, a) => {
+  rk = i && a[i - 1].n === r.n ? rk : i + 1;
+  return `<tr><td>${rk}</td><td><a href="${naver(r.s)}" rel="noopener" target="_blank">${esc(r.s.name)}</a></td><td>${esc(r.s.addr)}</td><td>${r.n}번 (자동 ${r.auto})</td></tr>`;
+});
+write(
+  'm/index.html',
+  page({
+    title: `로또 1등 명당 순위 (제${stores.fromRound}회~제${stores.toRound}회) | ${NAME}`,
+    desc: `로또 6/45 1등이 가장 많이 나온 판매점 순위와 지역별 1위 명당. 제${stores.fromRound}회부터 제${stores.toRound}회까지 동행복권 당첨 판매점 자료.`,
+    path: '/m/',
+    body: `<section class="sheet lead"><h1>로또 1등 명당 순위</h1><p class="muted">제${stores.fromRound}회~제${stores.toRound}회 1등이 나온 판매점 ${shopRows.length.toLocaleString('ko-KR')}곳 중 상위 100곳이에요. 상호를 누르면 네이버 지도에서 리뷰를 볼 수 있어요.</p>
+<a class="cta" href="/?tab=shops">명당 지도 보기</a>
+<div class="tw"><table><thead><tr><th>순위</th><th>판매점</th><th>주소</th><th>1등</th></tr></thead><tbody>
+${top.join('\n')}
+</tbody></table></div></section>
+<section class="sheet"><h2>지역별 1위 명당</h2><div class="tw"><table><thead><tr><th>지역</th><th>판매점</th><th>1등</th></tr></thead><tbody>
+${[...byRegion].map(([reg, r]) => `<tr><td>${esc(reg)}</td><td><a href="${naver(r.s)}" rel="noopener" target="_blank">${esc(r.s.name)}</a></td><td>${r.n}번</td></tr>`).join('\n')}
+</tbody></table></div>
+<p class="muted">1등이 많이 나온 곳은 대부분 복권이 많이 팔리는 곳이에요. 어느 판매점에서 사도 한 게임의 1등 확률은 8,145,060분의 1로 같아요.</p></section>`,
+  }),
+);
+
 write('robots.txt', `User-agent: *\nAllow: /\n${SITE_URL ? `Sitemap: ${SITE_URL}/sitemap.xml\n` : ''}`);
 if (SITE_URL) {
-  const urls = ['/', '/r/', ...draws.map((d) => `/r/${d.no}/`)];
+  const urls = ['/', '/r/', '/m/', ...draws.map((d) => `/r/${d.no}/`)];
   write(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -149,4 +181,4 @@ if (SITE_URL) {
       .join('\n')}\n</urlset>\n`,
   );
 }
-console.log(`prerender: 회차 페이지 ${draws.length}개 + 목록${SITE_URL ? ' + sitemap' : ' (SITE_URL 없음 → sitemap 생략)'}`);
+console.log(`prerender: 회차 페이지 ${draws.length}개 + 명당 순위 + 목록${SITE_URL ? ' + sitemap' : ' (SITE_URL 없음 → sitemap 생략)'}`);

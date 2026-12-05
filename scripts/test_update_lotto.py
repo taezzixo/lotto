@@ -272,3 +272,37 @@ class StoredDataTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StoredStoresTests(unittest.TestCase):
+    """커밋된 public/data/stores.json(1등 배출점) 무결성."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = json.loads((REPO_DATA.parent / "stores.json").read_text("utf-8"))
+        cls.draws = {d["no"]: d for d in json.loads(REPO_DATA.read_text("utf-8"))}
+
+    def test_counts_match_first_winners(self):
+        per = {}
+        for s in self.doc["shops"]:
+            for no, m in s["wins"]:
+                per[no] = per.get(no, 0) + 1
+                self.assertIn(m, ("a", "m", "s"))
+        for no in range(262, self.doc["toRound"] + 1):
+            self.assertEqual(per.get(no, 0), self.draws[no]["first"]["winners"], f"{no}회")
+
+    def test_coordinates_in_korea(self):
+        for s in self.doc["shops"]:
+            if s.get("online"):
+                self.assertNotIn("lat", s)
+                continue
+            if "lat" in s:
+                self.assertTrue(33 < s["lat"] < 39 and 124 < s["lng"] < 132, s["id"])
+            self.assertTrue(s["name"] and s["addr"])
+        no_map = [s["id"] for s in self.doc["shops"] if not s.get("online") and "lat" not in s]
+        self.assertLessEqual(len(no_map), 5, no_map)  # 원본 좌표 오류로 지도에서 뺀 곳
+
+    def test_known_shops(self):
+        by = {s["id"]: s for s in self.doc["shops"]}
+        self.assertTrue(by["51100000"]["online"])  # 인터넷 판매
+        self.assertGreaterEqual(len(by["11100773"]["wins"]), 53)  # 노원구 스파

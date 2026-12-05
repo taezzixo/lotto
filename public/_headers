@@ -12,3 +12,5 @@
   Cache-Control: public, max-age=3600
 /r/*
   Cache-Control: public, max-age=3600
+/m/*
+  Cache-Control: public, max-age=3600

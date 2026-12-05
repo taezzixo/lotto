@@ -142,16 +142,17 @@ lotto/
 ├─ public/
 │  ├─ _headers                    # /data 10분, /assets 1년, sw.js no-cache, camera=(self)
 │  ├─ manifest.webmanifest · sw.js · icons/   # PWA (앱 셸 오프라인)
-│  └─ data/draws.json · latest.json
+│  └─ data/draws.json · latest.json · stores.json(1등 배출점, 명당 화면에서만 불러옴)
 ├─ scripts/
 │  ├─ update_lotto.py             # 수집 (표준 라이브러리)
+│  ├─ update_stores.py            # 1등 배출점(명당) 수집: 동행복권 당첨 판매점 조회, 회차별 수 = 1등 수 검증
 │  ├─ prerender.mjs               # 회차별 정적 페이지·robots·sitemap (빌드 후)
 │  └─ test_update_lotto.py        # 수집·데이터 무결성 테스트
 ├─ worker/index.ts                # Cloudflare Worker: 정적 자산 + 토요일 밤 수집 깨우기(Cron)
 ├─ src/
 │  ├─ App.tsx · main.tsx · types.ts · styles.css
 │  ├─ components/                 # Home · Stats · Scan · Analysis · Records · ResultSheet · Ball · Slip · Charts · Icons
-│  └─ lib/                        # lotto · qr · schedule · stats · report · strategy · store · format · collect · labpick (+ lib.test.ts)
+│  └─ lib/                        # lotto · qr · schedule · stats · report · strategy · store · format · collect · labpick · shops (+ lib.test.ts)
 └─ docs/                          # PRD · ARCHITECTURE · DESIGN_SYSTEM · HANDOFF · API_KEYS · PLAN_ORIGINAL
 ```
 
