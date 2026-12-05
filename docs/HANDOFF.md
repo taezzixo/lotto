@@ -196,7 +196,7 @@
 - [x] Cloudflare 빌드 변수 `SITE_URL` 등록 (2026-11-19) → 다음 빌드부터 sitemap·canonical 생성
 - [ ] 운영 주소 확인: Cloudflare Worker 이름이 `lotto`(빌드 기록 기준)라서 주소는 `https://lotto.kth95280.workers.dev`로 추정. `wrangler.jsonc` 이름도 `lotto`로 맞춤(2026-11-19). `SITE_URL`도 이 주소여야 함
 - [x] v0.2를 `main`에 반영 허락 (2026-11-19)
-- [ ] **카카오 JavaScript 키 발급 → Cloudflare 빌드 변수 `VITE_KAKAO_JS_KEY`**(v1.1 명당 지도, 절차 `docs/API_KEYS.md`)
+- [ ] **카카오 앱(청약맵과 같은 앱 ID 1577754)에 `https://lotto.kth95280.workers.dev` 도메인 추가 + Cloudflare `lotto` 빌드 변수 `VITE_KAKAO_JS_KEY` = 키 보관함의 JavaScript 키**(v1.1 명당 지도)
 - [x] `GH_TOKEN` 만들어 Cloudflare `lotto` Worker 비밀값으로 넣기 (2026-11-22). **2027-11-22 만료 전 재발급**
 - [ ] 실물 복권 QR로 휴대폰에서 스캔해 보기(아이폰·안드로이드 각각), 이상하면 알려 주기
 - [ ] (선택) 토요일 첫 예약 실행 뒤 Actions 로그 확인 — 공식 엔드포인트 응답 여부
