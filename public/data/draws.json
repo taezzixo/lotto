@@ -1251,5 +1251,6 @@
 {"no":1250,"date":"2026-11-14","nums":[1,5,18,23,27,28],"bonus":8,"first":{"winners":9,"prize":3103164459},"sales":116731227000,"firstType":{"auto":9,"semi":0,"manual":0},"status":"COMPLETE","source":"seed:gerosyab+smok95+testrapod"},
 {"no":1251,"date":"2026-11-21","nums":[14,18,19,29,40,45],"bonus":1,"first":{"winners":14,"prize":2068843286},"sales":116992886000,"firstType":{"auto":14,"semi":0,"manual":0},"source":"dhlottery","status":"COMPLETE"},
 {"no":1252,"date":"2026-11-28","nums":[9,19,23,28,33,44],"bonus":43,"first":{"winners":16,"prize":1759099758},"sales":118670143000,"firstType":{"auto":7,"semi":1,"manual":8},"source":"dhlottery","status":"COMPLETE"},
-{"no":1253,"date":"2026-12-05","nums":[6,12,16,20,32,41],"bonus":18,"first":{"winners":16,"prize":1681434985},"sales":115131506000,"firstType":{"auto":9,"semi":1,"manual":6},"source":"dhlottery","status":"COMPLETE"}
+{"no":1253,"date":"2026-12-05","nums":[6,12,16,20,32,41],"bonus":18,"first":{"winners":16,"prize":1681434985},"sales":115131506000,"firstType":{"auto":9,"semi":1,"manual":6},"source":"dhlottery","status":"COMPLETE"},
+{"no":1254,"date":"2026-12-12","nums":[24,33,36,39,41,43],"bonus":23,"first":{"winners":20,"prize":1465062394},"sales":118150581000,"firstType":{"auto":13,"semi":1,"manual":6},"source":"dhlottery","status":"COMPLETE"}
 ]
