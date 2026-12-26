@@ -1,31 +1,27 @@
 {
  "latest": {
-  "no": 1255,
-  "date": "2026-12-19",
+  "no": 1256,
+  "date": "2026-12-26",
   "nums": [
-   4,
-   14,
-   16,
+   9,
+   10,
+   15,
+   21,
    23,
-   31,
-   45
+   40
   ],
-  "bonus": 27,
+  "bonus": 28,
   "first": {
-   "winners": 14,
-   "prize": 2038660849
+   "winners": 15,
+   "prize": 2011547200
   },
-  "sales": 118753945000,
-  "firstType": {
-   "auto": 10,
-   "semi": 0,
-   "manual": 4
-  },
+  "sales": 123779558000,
+  "firstType": null,
   "source": "dhlottery",
   "status": "COMPLETE"
  },
- "count": 1255,
- "nextRound": 1256,
- "nextDrawAt": "2026-12-26T20:35:00+09:00",
- "updatedAt": "2026-12-20T01:30:22+09:00"
+ "count": 1256,
+ "nextRound": 1257,
+ "nextDrawAt": "2027-01-02T20:35:00+09:00",
+ "updatedAt": "2026-12-27T02:18:15+09:00"
 }
